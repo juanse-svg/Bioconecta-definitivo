@@ -17,8 +17,10 @@ const roles_module_1 = require("./roles/roles.module");
 const tareas_module_1 = require("./tareas/tareas.module");
 const hitos_module_1 = require("./Hitos/hitos.module");
 const documentos_module_1 = require("./Documentos/documentos.module");
-const logs_module_1 = require("../logs/logs.module");
+const logs_module_1 = require("./logs/logs.module");
 const reservas_module_1 = require("./reservas/reservas.module");
+const metricas_module_1 = require("../metricas/metricas.module");
+const historial_participacion_module_1 = require("../historial-participacion/historial-participacion.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -34,6 +36,11 @@ exports.AppModule = AppModule = __decorate([
                 database: 'mydb',
                 autoLoadEntities: true,
                 synchronize: true,
+                logging: false,
+                charset: 'utf8mb4',
+                extra: {
+                    connectionLimit: 10,
+                },
             }),
             usuarios_module_1.UsuariosModule,
             auth_module_1.AuthModule,
@@ -45,6 +52,8 @@ exports.AppModule = AppModule = __decorate([
             documentos_module_1.DocumentosModule,
             logs_module_1.LogsModule,
             reservas_module_1.ReservasModule,
+            metricas_module_1.MetricasModule,
+            historial_participacion_module_1.HistorialParticipacionModule,
         ],
     })
 ], AppModule);
